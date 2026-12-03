@@ -1,0 +1,25 @@
+name: welcome
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v3
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
+            Thanks for opening your first issue in ZP-11! 🎉 The maintainer will reply within 24 hours.
+            New here? See [CONTRIBUTING.md](https://github.com/iQs-Group/ZP-11/blob/main/CONTRIBUTING.md) and say hello in [Discussions](https://github.com/iQs-Group/ZP-11/discussions).
+          pr_message: |
+            Thanks for your first pull request to ZP-11! 🎉 It will be reviewed within 24 hours.
+            Please make sure tests pass and the PR template checklist is complete.
