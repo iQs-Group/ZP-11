@@ -122,3 +122,23 @@ def test_verify_requires_all_eleven_zones(tmp_path):
     report = verify_pack(pack, kp.public, require_all_zones=True)
     assert not report.ok
     assert any("missing zones" in r for r in report.reasons)
+
+
+def test_command_zone_inherits_path(tmp_path):
+    # Regression: command zones must find interpreters on PATH (CI self-gate was
+    # failing because subprocess ran with an empty environment).
+    import sys
+    cfg = _minimal_config(True)
+    cfg["zones"]["ZP-2"] = {"kind": "command", "command": f'"{sys.executable}" -c "print(1)"'}
+    cfg["zones"]["ZP-3"] = {"kind": "command", "command": "python -c \"print(1)\""}
+    kp = KeyPair.generate()
+    pack = run_gate(tmp_path, cfg, kp, now=NOW)
+    assert pack.verdict is Verdict.PASS
+
+
+def test_command_zone_nonzero_exit_fails(tmp_path):
+    cfg = _minimal_config(True)
+    cfg["zones"]["ZP-2"] = {"kind": "command", "command": "python -c \"raise SystemExit(3)\""}
+    kp = KeyPair.generate()
+    pack = run_gate(tmp_path, cfg, kp, now=NOW)
+    assert pack.verdict is Verdict.FAIL
