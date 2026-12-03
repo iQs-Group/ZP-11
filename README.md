@@ -11,6 +11,7 @@
   <img alt="Standard: zp11/v1" src="https://img.shields.io/badge/standard-zp11%2Fv1-37c6ff.svg">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-0043fd.svg">
   <img alt="Fail-closed" src="https://img.shields.io/badge/gate-fail--closed-brightgreen.svg">
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
 **Invented by [Naquib Hatami](https://naquibhatami.com/). Published as an open standard.**
@@ -170,6 +171,13 @@ tests/           conformance tests
 SPEC.md          the formal specification (zp11/v1)
 zp11.toml        the gate configuration this repo uses on itself
 ```
+
+## Contributing
+
+Contributions are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md), then pick an issue labelled
+[`good first issue`](https://github.com/iQs-Group/ZP-11/labels/good%20first%20issue).
+Questions go to [Discussions](https://github.com/iQs-Group/ZP-11/discussions).
+Security reports: [`SECURITY.md`](SECURITY.md).
 
 ## Author & license
 

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use ZP-11, please cite it as below."
+title: "ProofGate ZP-11 — The Zero-Point Standard"
+type: software
+authors:
+  - family-names: Hatami
+    given-names: Naquib
+license: MIT
+repository-code: "https://github.com/iQs-Group/ZP-11"
+version: 1.0.0
+url: "https://zp11.org"

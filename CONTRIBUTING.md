@@ -1,6 +1,6 @@
 # Contributing to ZP‑11
 
-Thank you for helping improve the Zero‑Point Standard.
+Thank you for helping improve the Zero‑Point Standard, invented by **Naquib Hatami**.
 
 ## Ground rules
 
@@ -10,6 +10,14 @@ Thank you for helping improve the Zero‑Point Standard.
   must produce a sealed `PASS` Proof‑Pack.
 - Keep the reference implementation dependency‑light and the specification and
   code in agreement. If you change behavior, update `SPEC.md` in the same PR.
+
+## Good places to start
+
+Look for issues labelled
+[`good first issue`](https://github.com/iQs-Group/ZP-11/labels/good%20first%20issue) and
+[`help wanted`](https://github.com/iQs-Group/ZP-11/labels/help%20wanted).
+Comment on an issue before starting so work is not duplicated. Questions go to
+[Discussions](https://github.com/iQs-Group/ZP-11/discussions).
 
 ## Developer setup
 
@@ -34,8 +42,7 @@ change to the pack format, the zone set, or the verification algorithm.
 
 ## Code of conduct
 
-Be respectful and constructive. Harassment or discrimination of any kind is not
-tolerated.
+See [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## License
 
