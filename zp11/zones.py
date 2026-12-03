@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import base64
 import math
+import os
 import re
 import subprocess
 from dataclasses import dataclass, field
@@ -135,7 +136,7 @@ def _run_command(zone: Zone, ctx: Context) -> ZoneResult:
     try:
         proc = subprocess.run(
             cmd, shell=True, cwd=str(ctx.root), capture_output=True,
-            timeout=int(zone.spec.get("timeout", 600)), env={**ctx.env},
+            timeout=int(zone.spec.get("timeout", 600)), env={**os.environ, **ctx.env},
         )
     except Exception as exc:  # timeout, spawn failure -> FAIL, never silence
         return ZoneResult(Verdict.FAIL, _evi("command", command=cmd, error=type(exc).__name__))
